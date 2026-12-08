@@ -87,6 +87,11 @@
 @property(nonatomic, copy) IBInspectable NSString *placeholder;
 
 /**
+ *  placeholder 文字大小
+ */
+@property(nonatomic, strong) IBInspectable UIFont *placeholderFont;
+
+/**
  *  placeholder 文字的颜色
  */
 @property(nonatomic, strong) IBInspectable UIColor *placeholderColor;
