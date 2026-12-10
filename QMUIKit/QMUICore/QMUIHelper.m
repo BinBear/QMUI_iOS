@@ -24,6 +24,7 @@
 #import <AVFoundation/AVFoundation.h>
 #import <math.h>
 #import <sys/utsname.h>
+#import <UniformTypeIdentifiers/UniformTypeIdentifiers.h>
 
 NSString *const kQMUIResourcesBundleName = @"QMUIResources";
 
