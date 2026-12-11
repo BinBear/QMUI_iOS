@@ -97,8 +97,11 @@ QMUISynthesizeIdCopyProperty(qmui_prefersHomeIndicatorAutoHiddenBlock, setQmui_p
 
                         // pop 转场动画过程中有些时候 tabBar 尚未被加到 view 层级树里，所以这里做个判断，避免出现 convertRect 警告
                         CGRect barRectInTabBarController = tabBar.window ? [tabBar convertRect:tabBar.bounds toView:tabBarController.view] : tabBar.frame;
-                        CGFloat correctInsetBottom = MAX(CGRectGetMaxY(viewRectInTabBarController) - CGRectGetMinY(barRectInTabBarController), 0);
-                        insets.bottom = correctInsetBottom;
+                        // 仅修正横向底栏；侧边栏的 inset 由 UIKit 按实际位置提供。
+                        CGFloat barHeight = CGRectGetHeight(barRectInTabBarController);
+                        if (barHeight > 0 && CGRectGetWidth(barRectInTabBarController) > barHeight) {
+                            insets.bottom = MAX(CGRectGetMaxY(viewRectInTabBarController) - CGRectGetMinY(barRectInTabBarController), 0);
+                        }
                     }
 
                     // call super
